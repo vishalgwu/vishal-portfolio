@@ -1,4 +1,4 @@
-import { projects } from "./data";
+import { projects, projectsFor } from "./data";
 import type { Accent, CategoryId, Project } from "./types";
 
 export const emojiBySlug: Record<string, string> = {
@@ -33,6 +33,10 @@ export const emojiBySlug: Record<string, string> = {
   "yawn-detection-cnn-resnet": "😴",
   "langgraph-agent-patterns": "🧩",
   "llmops-interview-prep": "🧱",
+  fabricops: "🛰️",
+  "story-steer-studio": "✍️",
+  storyflow: "📖",
+  "kv-cache-benchmarks": "🧊",
 };
 
 /** LinkedIn blue stays the hero; the other gradients are sticker-pastel companions. */
@@ -86,7 +90,7 @@ export interface Short {
 /** Vertical "Shorts": one key number per card, taken from flagship projects. */
 export function getShorts(): Short[] {
   const out: Short[] = [];
-  for (const p of projects.filter((x) => x.categories.includes("featured"))) {
+  for (const p of projectsFor("featured")) {
     for (const m of p.metrics) {
       if (m.value.length <= 18) out.push({ project: p, value: m.value, label: m.label });
     }

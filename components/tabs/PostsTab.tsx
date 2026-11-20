@@ -23,7 +23,7 @@ interface Post {
   link: string;
 }
 
-const flagship = ["hr-agentic-rag-copilot", "lid", "willdocs-rag", "image-caption-generator", "resident-os"];
+const flagship = ["resident-os", "hr-agentic-rag-copilot", "fabricops", "story-steer-studio", "kv-cache-benchmarks", "lid", "willdocs-rag"];
 
 function buildPosts(): Post[] {
   const posts: Post[] = [
@@ -31,24 +31,32 @@ function buildPosts(): Post[] {
       id: "edu",
       kind: "Education",
       kindColor: "#70b5f9",
-      text: `🎓 ${profile.degree} at ${profile.school}. Building production ML systems, multi-agent AI pipelines and LLM research on the way out the door.`,
+      text: `🎓 ${profile.degree}. Also holds a Postgraduate Diploma in Data Science and AI (Savitribai Phule Pune University) and a B.Sc. Building production ML systems, multi-agent AI pipelines and LLM research.`,
       tags: ["datascience", "machinelearning", "genai"],
       link: profile.linkedin,
     },
     {
-      id: "xampus",
-      kind: "Experience",
+      id: "crosscountry",
+      kind: "Current role",
       kindColor: "#c8f169",
-      text: `📊 ${profile.experience[0].role} @ ${profile.experience[0].org}. ${profile.experience[0].detail}`,
-      tags: ["recommendersystems", "abtesting", "tableau"],
+      text: `💼 ${profile.experience[0].role} @ ${profile.experience[0].org} (${profile.experience[0].dates}). ${profile.experience[0].detail}`,
+      tags: ["fastapi", "langgraph", "forwarddeployed", "coupa"],
       link: profile.linkedin,
     },
     {
-      id: "stoffer",
+      id: "zoho",
       kind: "Experience",
       kindColor: "#f5b942",
-      text: `🚀 ${profile.experience[1].role} @ ${profile.experience[1].org}. ${profile.experience[1].detail}`,
-      tags: ["startups", "founder", "saas"],
+      text: `📈 ${profile.experience[1].role} @ ${profile.experience[1].org} (${profile.experience[1].dates}). ${profile.experience[1].detail}`,
+      tags: ["scikitlearn", "leadscoring", "mlops"],
+      link: profile.linkedin,
+    },
+    {
+      id: "cactus",
+      kind: "Experience",
+      kindColor: "#70b5f9",
+      text: `🧮 ${profile.experience[2].role} @ ${profile.experience[2].org} (${profile.experience[2].dates}). ${profile.experience[2].detail}`,
+      tags: ["sql", "pandas", "dataquality"],
       link: profile.linkedin,
     },
     {

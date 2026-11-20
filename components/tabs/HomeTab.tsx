@@ -2,6 +2,7 @@
 
 import { ExternalLink, ListVideo, Play, Zap } from "lucide-react";
 import { Github } from "../icons";
+import NowStrip from "../NowStrip";
 import Shelf from "../Shelf";
 import ShortCard from "../ShortCard";
 import Thumb from "../Thumb";
@@ -19,7 +20,7 @@ interface HomeTabProps {
 }
 
 export default function HomeTab({ query, onOpen, onTab, onPlaylist }: HomeTabProps) {
-  const trailer = projects.find((p) => p.slug === "guardmem") ?? projects[0];
+  const trailer = projects.find((p) => p.slug === "resident-os") ?? projects[0];
   const preview = useHoverPreview(true);
   const shorts = getShorts();
   const searching = query.trim().length > 0;
@@ -61,6 +62,8 @@ export default function HomeTab({ query, onOpen, onTab, onPlaylist }: HomeTabPro
           </div>
         </section>
       )}
+
+      {!searching && <NowStrip onTab={onTab} />}
 
       {!searching && (
         <Shelf

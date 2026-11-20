@@ -1549,5 +1549,211 @@
     ],
     "architecture": "request -> guardrails -> semantic cache -> router -> vLLM\n   |                                   |\n   v                                   v\nQdrant retrieval              OpenTelemetry + LangFuse\n                                       |\n                         evaluation -> fine-tuning trigger",
     "thumb": "img/llmops.jpg"
+  },
+  {
+    "slug": "fabricops",
+    "title": "FabricOps: AI Infrastructure Mission Control",
+    "tagline": "An incident copilot that checks every claim against evidence, or abstains",
+    "overview": "An assistant that helps an engineer investigate a failure in the infrastructure running AI workloads. It gathers read-only telemetry through typed tools, asks a model for hypotheses, then validates every evidence and document ID before recommending one safe next step for a human to approve. When the data is stale or missing it says so and stops without calling the model. Synthetic data only; a local demo, not a production claim.",
+    "categories": [
+      "featured",
+      "agentic",
+      "microservices"
+    ],
+    "accent": "cyan",
+    "repo": "https://github.com/vishalgwu/FabricOps-AI-Infrastructure-Mission-Control",
+    "demo": null,
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-11-19",
+    "status": "Local demo on synthetic data; live-model path not yet exercised",
+    "stack": [
+      "Python 3.11",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "React",
+      "TypeScript",
+      "Vite",
+      "BM25 retrieval",
+      "OpenAI + Anthropic adapters",
+      "pytest",
+      "vitest"
+    ],
+    "metrics": [
+      {
+        "label": "Backend tests",
+        "value": "441"
+      },
+      {
+        "label": "Safeguard eval cases",
+        "value": "29 / 29 pass"
+      },
+      {
+        "label": "Stale-data cases abstained",
+        "value": "4 / 4"
+      },
+      {
+        "label": "Fabricated IDs rejected",
+        "value": "2 / 2"
+      }
+    ],
+    "challenges": [
+      "Putting the model inside a controlled process: every evidence and document ID must be real, from this run, and in scope, and wording that presents a guess as fact is refused.",
+      "Abstaining before any model call when the affected host's telemetry is stale, missing or timed out, or no peer host has fresh data to compare against.",
+      "Classifying a proposed step's risk in backend code, holding anything above read-only for a human decision, and binding that decision to the exact proposal.",
+      "Evaluating the safeguards rather than the model: 29 written cases run through the real app with a scripted model. The README is explicit that these are small synthetic counts, not an accuracy estimate."
+    ],
+    "architecture": "React UI --HTTP--> FastAPI\n                      |\n                      v\n        [Workflow: fixed stages + limits]\n                      |\n                      +--> read-only typed tools --> synthetic fixtures + runbooks\n                      |\n                      v\n              Fresh evidence?\n               |no              |yes\n               v                v\n        [Abstain: no        [Model: one request]\n         model call]               |\n               |                   v\n               |        [Validate every ID, scope, wording]\n               |                   |\n               |                   v\n               |        [Policy: risk class + approval]\n               v                   v\n                 SQLite: runs, stages, evidence, decisions",
+    "thumb": "img/fabricops.png"
+  },
+  {
+    "slug": "story-steer-studio",
+    "title": "Story Steer Studio",
+    "tagline": "A real-time AI storytelling workspace where the story is the interface",
+    "overview": "Generate a story, select the words that matter, and steer what happens next with text-anchored controls. Drag the story cursor to explore a different continuation while earlier drafts stay in a local library. Works with in-browser AI (WebGPU, no API key), Hugging Face, Ollama or any OpenAI-compatible endpoint, and falls back to an offline draft engine that is labelled as not AI.",
+    "categories": [
+      "featured",
+      "agentic"
+    ],
+    "accent": "violet",
+    "repo": "https://github.com/vishalgwu/story-steer-studio",
+    "demo": "https://story-steer-studio-visha.vishalfulsundar2024.chatgpt.site/",
+    "language": "JavaScript",
+    "stars": 0,
+    "updated": "2026-11-17",
+    "status": "Live; browser-first, no build step",
+    "stack": [
+      "JavaScript",
+      "WebLLM",
+      "WebGPU",
+      "Hugging Face Inference",
+      "Ollama",
+      "OpenAI-compatible APIs",
+      "Node.js"
+    ],
+    "metrics": [
+      {
+        "label": "Model engines",
+        "value": "5"
+      },
+      {
+        "label": "Steering dials",
+        "value": "5"
+      },
+      {
+        "label": "Unit tests",
+        "value": "15"
+      },
+      {
+        "label": "API key for Browser AI",
+        "value": "None"
+      }
+    ],
+    "challenges": [
+      "Prompt-level incremental steering: committing a steering change mid-generation cancels the request, keeps complete sentences and regenerates the unfinished suffix.",
+      "A movable story cursor and branch scrubber that keep every earlier draft recoverable in a local library.",
+      "Sending exact attention phrases, pinned words and polar-dial strengths (tension, pace, tone, focus, resolution) with each generation request.",
+      "One interface over five engines, from a WebGPU model in the visitor's browser to a local Ollama instance, with honest labelling of the offline fallback."
+    ],
+    "architecture": "Writer selects words / sets dials / moves the story cursor\n                  |\n                  v\n        [Steering payload: attention phrases, pins, dial vectors]\n                  |\n                  v\n        [Engine adapter]\n          Browser AI (WebLLM + WebGPU)\n          Hugging Face | Ollama | OpenAI-compatible\n          Offline draft (labelled: not AI)\n                  |  streamed tokens\n                  v\n        [Story canvas: cancel + regenerate suffix, realized scores]\n                  |\n                  v\n        Local library: snapshots, branches, JSON / text export"
+  },
+  {
+    "slug": "storyflow",
+    "title": "StoryFlow",
+    "tagline": "An explainable narrative studio with evidence-backed story memory",
+    "overview": "A local-first writing studio for fiction. Branch and compare drafts through immutable revisions, approve story facts that link to their source passages, and run a bounded continuity review that cites both conflicting passages and proposes an approval-only edit. Memory and review use conservative local rules; the README claims no model calls and no measured general accuracy.",
+    "categories": [
+      "agentic"
+    ],
+    "accent": "emerald",
+    "repo": "https://github.com/vishalgwu/StoryFlow",
+    "demo": null,
+    "language": "JavaScript",
+    "stars": 0,
+    "updated": "2026-11-19",
+    "status": "v0.6.0 local preview; live AI integration planned",
+    "stack": [
+      "JavaScript",
+      "IndexedDB",
+      "Node.js",
+      "Accessibility audits",
+      "GitHub Actions"
+    ],
+    "metrics": [
+      {
+        "label": "Node regression tests",
+        "value": "64"
+      },
+      {
+        "label": "Browser acceptance scenarios",
+        "value": "46"
+      },
+      {
+        "label": "Evaluation cases",
+        "value": "30"
+      },
+      {
+        "label": "Phases complete",
+        "value": "0 to 5"
+      }
+    ],
+    "challenges": [
+      "Branch-local memory with narrative-time ranges, so events from a sibling branch never leak into the active story and reader knowledge stays distinct from character knowledge.",
+      "Generation ownership checks: a delayed or cancelled response can never overwrite newer writing or land in another branch.",
+      "Schema-versioned export and import that migrates v1 to v3 projects automatically.",
+      "A reviewer that abstains on unsupported syntax, dialogue, uncertainty and temporal cues instead of guessing."
+    ],
+    "architecture": "Paragraph edit --> immutable revision --> branch tree (fork / compare / restore)\n                                   |\n                                   v\n               [Story memory: pending / accepted / dismissed facts]\n                  source spans | narrative time | branch ancestry\n                                   |\n                                   v\n               [Bounded continuity review]\n                  cites both passages --> approval-only patch\n                                   |\n                                   v\n       IndexedDB autosave + schema-versioned export / import"
+  },
+  {
+    "slug": "kv-cache-benchmarks",
+    "title": "KV-Cache Pressure Benchmarks",
+    "tagline": "How context length and concurrency stress LLM inference memory",
+    "overview": "A reproducible benchmark study of how context length, concurrent requests and supported KV-cache strategies affect GPU and CPU memory, time to first token and throughput. Every number is labelled measured, estimated or unavailable. The README says plainly that this is a study in progress and that nothing is a finding until the sweep steps are accepted.",
+    "categories": [
+      "featured",
+      "deeplearning",
+      "microservices"
+    ],
+    "accent": "rose",
+    "repo": "https://github.com/vishalgwu/kv-cache-benchmarks",
+    "demo": null,
+    "language": "Python",
+    "stars": 0,
+    "updated": "2026-11-19",
+    "status": "In progress: sweeps run on one T4, written findings pending",
+    "stack": [
+      "Python",
+      "vLLM",
+      "Qwen2.5-1.5B-Instruct (fp16)",
+      "Kaggle T4",
+      "JSONL run manifests"
+    ],
+    "metrics": [
+      {
+        "label": "KV size estimate",
+        "value": "28 KiB / token"
+      },
+      {
+        "label": "Context sweep",
+        "value": "1K to 32K, 0 failures"
+      },
+      {
+        "label": "Roadmap steps accepted",
+        "value": "4 of 12"
+      },
+      {
+        "label": "Trials per cell",
+        "value": "3+"
+      }
+    ],
+    "challenges": [
+      "An analytical KV-cache size estimator that matches the cache capacity vLLM itself reports, checked on real hardware.",
+      "Strict measurement rules: monotonic clocks, first-token TTFT, warmups excluded, failures kept with reasons, unintended prefix reuse prevented.",
+      "Comparing cache strategies only where the engine genuinely supports them: fp8 KV was unsupported on the T4, and native CPU offload showed no benefit in this configuration.",
+      "Early working-set result: prefix caching alone loses all revisits at 96 or more sessions."
+    ],
+    "architecture": "Token workload generator (real tokenizer, fixed manifests)\n                  |\n                  v\n   [Streaming runner] --> vLLM (Qwen2.5-1.5B fp16, Kaggle T4)\n          |                         |\n          | TTFT, decode tps        | GPU / CPU memory samplers\n          v                         v\n   JSONL request records  +  run manifest (measured | estimated | unavailable)\n                  |\n                  v\n   sweeps: context length x concurrency x cache strategy\n                  |\n                  v\n   charts + technical report (pending)"
   }
 ]

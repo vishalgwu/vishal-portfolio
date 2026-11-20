@@ -9,7 +9,7 @@ import { profile, projects } from "@/lib/data";
 import type { TabId } from "@/lib/types";
 
 const stickers = [
-  { text: "🧠 LLM infra", color: "#c8f169", x: "6%", y: "58%", r: -8 },
+  { text: "💼 FDE @ CrossCountry", color: "#c8f169", x: "6%", y: "58%", r: -8 },
   { text: "📈 0.71 AUROC", color: "#ff8fc0", x: "34%", y: "14%", r: 5 },
   { text: "🛡️ fail closed", color: "#f5b942", x: "60%", y: "62%", r: -4 },
   { text: "🎓 GWU '26", color: "#ffffff", x: "78%", y: "16%", r: 7 },
@@ -88,7 +88,7 @@ export default function ChannelHeader({ onTab }: { onTab: (t: TabId) => void }) 
           </div>
           <p className="mt-1 text-base font-semibold text-ink sm:text-lg">{profile.headline}</p>
           <p className="text-sm text-ink2">
-            @vishalgwu · {projects.length} projects · 47 public repos · {profile.school}
+            @vishalgwu · {projects.length} projects · {profile.repoCount} public repos · {profile.school}
           </p>
           <p className="mt-1.5 max-w-3xl text-sm text-ink2">
             {profile.tagline.slice(0, 118)}…{" "}

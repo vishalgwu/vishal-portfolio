@@ -38,7 +38,7 @@ export default function AboutTab() {
     <div className="grid gap-4 pt-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="space-y-4">
         <Section icon={<Sparkles className="h-4 w-4" />} title="About">
-          <p className="leading-relaxed text-ink/90">{profile.tagline}</p>
+          <p className="leading-relaxed text-ink/90">{profile.summary}</p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {profile.competencies.map((c) => (
               <li key={c} className="flex gap-2 rounded-xl bg-surface2 p-3 text-sm leading-snug text-ink">
@@ -50,16 +50,37 @@ export default function AboutTab() {
         </Section>
 
         <Section icon={<Briefcase className="h-4 w-4" />} title="Experience">
-          <ol className="space-y-5">
+          <ol className="space-y-8">
             {profile.experience.map((e, i) => (
               <li key={e.org} className="flex gap-4">
-                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl font-display text-xl font-extrabold text-black ${i ? "bg-sun" : "bg-lime"}`}>
+                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl font-display text-xl font-extrabold text-black ${["bg-lime", "bg-sun", "bg-sky"][i % 3]}`}>
                   {e.org[0]}
                 </span>
-                <div>
-                  <p className="font-bold text-ink">{e.role}</p>
-                  <p className="text-sm text-ink2">{e.org}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink/90">{e.detail}</p>
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-center gap-2 font-bold text-ink">
+                    {e.role}
+                    {i === 0 && <span className="sticker rotate-2 bg-lime !text-[9px]">Current</span>}
+                  </p>
+                  <p className="text-sm text-ink">{e.org}</p>
+                  <p className="text-xs text-ink2">
+                    {e.dates} · {e.place}
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {e.highlights.map((h, k) => (
+                      <div key={h.label} className={`rounded-xl px-2.5 py-2 text-black ${chipColors[(k + i * 2) % chipColors.length]}`}>
+                        <p className="font-display text-lg font-extrabold leading-none">{h.value}</p>
+                        <p className="mt-1 text-[10px] font-semibold uppercase leading-tight tracking-wide text-black/70">{h.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <ul className="mt-3 space-y-2">
+                    {e.bullets.map((b) => (
+                      <li key={b} className="flex gap-2.5 text-sm leading-relaxed text-ink/90">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-solid" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </li>
             ))}
@@ -107,13 +128,22 @@ export default function AboutTab() {
         </Section>
 
         <Section icon={<GraduationCap className="h-4 w-4" />} title="Education">
-          <div className="flex gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sky font-display text-xl font-extrabold text-black">G</span>
-            <div>
-              <p className="font-bold text-ink">{profile.school}</p>
-              <p className="text-sm text-ink2">{profile.degree}</p>
-            </div>
-          </div>
+          <ol className="space-y-4">
+            {profile.education.map((e, i) => (
+              <li key={e.school} className="flex gap-4">
+                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl font-display text-xl font-extrabold text-black ${["bg-sky", "bg-pink", "bg-sun"][i % 3]}`}>
+                  {e.school.replace("The ", "")[0]}
+                </span>
+                <div>
+                  <p className="font-bold text-ink">{e.school}</p>
+                  <p className="text-sm text-ink">{e.degree}</p>
+                  <p className="text-xs text-ink2">
+                    {e.dates} · {e.place}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Section icon={<Wrench className="h-4 w-4" />} title="Skills">
