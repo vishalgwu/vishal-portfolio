@@ -2,100 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LinkedIn palette: warm paper background, white cards, #0a66c2 brand blue. */
+/* One restrained dark palette with a single cool accent. */
 :root {
-  --bg: 244 242 238;
-  --surface: 255 255 255;
-  --surface2: 238 243 248;
-  --ink: 25 25 25;
-  --ink2: 96 100 104;
-  --line: 0 0 0;
-  --brand: 10 102 194;
-}
-
-.dark {
-  --bg: 16 18 20;
-  --surface: 27 31 35;
-  --surface2: 41 48 54;
-  --ink: 255 255 255;
-  --ink2: 160 168 176;
+  --bg: 9 10 12;
+  --surface: 17 19 22;
+  --ink: 236 237 239;
+  --ink2: 168 173 180;
+  --mute: 112 118 126;
   --line: 255 255 255;
-  --brand: 113 183 251;
+  --accent: 125 196 255;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   background: rgb(var(--bg));
 }
 
 body {
   background: rgb(var(--bg));
-  color: rgb(var(--ink));
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-/* subtle film grain for the gen-z texture */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
-  background: #0a66c2;
-  color: #fff;
+  background: rgb(var(--accent) / 0.28);
+  color: rgb(var(--ink));
 }
 
-@layer components {
-  .card {
-    @apply rounded-2xl border border-line/10 bg-surface;
-  }
-  .chip {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-ink/5 px-3 py-1.5 text-sm font-semibold text-ink transition hover:bg-ink/10;
-  }
-  .chip-on {
-    @apply bg-ink text-bg hover:bg-ink;
-  }
-  /* hard-shadow "sticker" look */
-  .sticker {
-    @apply inline-flex items-center gap-1 rounded-full border-2 border-black px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-black shadow-[2px_2px_0_#000];
-  }
-  .pop-btn {
-    @apply border-2 border-black font-bold text-black shadow-[3px_3px_0_#000] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#000];
-  }
+/* Faint grain keeps large dark areas from looking flat. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-@layer utilities {
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .thin-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--ink) / 0.25) transparent;
-  }
-  .thin-scroll::-webkit-scrollbar {
-    width: 8px;
-  }
-  .thin-scroll::-webkit-scrollbar-thumb {
-    background: rgb(var(--ink) / 0.25);
-    border-radius: 999px;
-  }
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
-  }
-  .dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.2px, transparent 1.2px);
-    background-size: 14px 14px;
-  }
+.hairline {
+  border-color: rgb(var(--line) / 0.08);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,19 +64,16 @@ body::before {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 @media print {
+  .no-print {
+    display: none !important;
+  }
   html,
   body {
     background: #fff !important;
-    color: #111 !important;
-  }
-  body::before,
-  .no-print {
-    display: none !important;
   }
 }

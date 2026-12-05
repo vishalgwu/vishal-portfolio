@@ -84,7 +84,7 @@ export interface Role {
 
 export const profile = {
   name: "Vishal Fulsundar",
-  headline: "AI Systems & Data Science Engineer",
+  headline: "Forward Deployed Engineer",
   currentRole: "Forward Deployed Engineer · Snowflake",
   tagline:
     "Forward Deployed & ML Engineer with 3+ years taking AI from CRM predictions to finance-grade, human-approved automation. M.S. Data Science, George Washington University.",
@@ -191,6 +191,12 @@ export const profile = {
     { school: "The George Washington University", degree: "Master of Science in Data Science", dates: "Aug 2024 – May 2026", place: "WA, USA" },
     { school: "Savitribai Phule Pune University", degree: "Postgraduate Diploma in Data Science and Artificial Intelligence", dates: "Jun 2022 – May 2023", place: "MH, India" },
     { school: "Swami Ramanand Teerth Marathwada University", degree: "Bachelor of Science", dates: "Jun 2018 – May 2021", place: "MH, India" },
+  ],
+  certifications: [
+    { name: "AWS Cloud Practitioner, Part 2: Compute, Networking, Account Strategies", issuer: "Amazon Web Services", date: "Jan 2025" },
+    { name: "Data Science Job Simulation", issuer: "British Airways · Forage", date: "Dec 2023" },
+    { name: "Power BI Job Simulation", issuer: "PwC Switzerland · Forage", date: "Nov 2023" },
+    { name: "Python for Data Science", issuer: "Cognitive Class (IBM)", date: "Jan 2023" },
   ],
   research: [
     {
