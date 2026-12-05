@@ -68,7 +68,7 @@
     "demo": "https://tento-resident-os.vercel.app/",
     "language": "Python",
     "stars": 0,
-    "updated": "2026-10-25",
+    "updated": "2026-10-26",
     "status": "Live on Vercel",
     "stack": [
       "Next.js 15",
@@ -1124,7 +1124,7 @@
     "demo": "https://mlops-interview-preparation.vercel.app",
     "language": "Markdown / Python",
     "stars": 0,
-    "updated": "2026-10-09",
+    "updated": "2026-10-22",
     "status": "Live on Vercel",
     "stack": [
       "Docker",
@@ -1516,7 +1516,7 @@
     "demo": "https://llmops-interview-preparation.vercel.app",
     "language": "Markdown / Python",
     "stars": 0,
-    "updated": "2026-10-09",
+    "updated": "2026-10-22",
     "status": "Live on Vercel",
     "stack": [
       "vLLM",
@@ -1553,8 +1553,8 @@
   {
     "slug": "fabricops",
     "title": "FabricOps: AI Infrastructure Mission Control",
-    "tagline": "An incident copilot that checks every claim against evidence, or abstains",
-    "overview": "An assistant that helps an engineer investigate a failure in the infrastructure running AI workloads. It gathers read-only telemetry through typed tools, asks a model for hypotheses, then validates every evidence and document ID before recommending one safe next step for a human to approve. When the data is stale or missing it says so and stops without calling the model. Synthetic data only; a local demo, not a production claim.",
+    "tagline": "A live AI incident investigator for GPU infrastructure that checks every claim against evidence, or abstains",
+    "overview": "An assistant that helps an engineer investigate a failure in the infrastructure running AI workloads. It gathers read-only telemetry through typed tools, retrieves runbooks, asks OpenAI gpt-4.1 for hypotheses, then validates every evidence and document ID before recommending one safe next step for a human to approve. When the data is stale it abstains without calling the model. Four of its seven scenarios replay real public GPU cluster traces (Microsoft Philly 2017, Alibaba 2020); the rest are labelled synthetic reference cases. Deployed on Vercel with Neon Postgres, open to visitors with no sign-in.",
     "categories": [
       "featured",
       "agentic",
@@ -1562,49 +1562,52 @@
     ],
     "accent": "cyan",
     "repo": "https://github.com/vishalgwu/FabricOps-AI-Infrastructure-Mission-Control",
-    "demo": null,
+    "demo": "https://fabric-ops-ai-infrastructure-missio.vercel.app/",
     "language": "Python",
     "stars": 0,
-    "updated": "2026-11-19",
-    "status": "Local demo on synthetic data; live-model path not yet exercised",
+    "updated": "2026-12-05",
+    "status": "Live on Vercel; open demo, no sign-in",
     "stack": [
       "Python 3.11",
       "FastAPI",
       "Pydantic",
+      "PostgreSQL (Neon)",
       "SQLite",
-      "React",
+      "React 19",
       "TypeScript",
       "Vite",
       "BM25 retrieval",
-      "OpenAI + Anthropic adapters",
+      "OpenAI gpt-4.1",
+      "Anthropic adapter",
+      "Vercel",
       "pytest",
       "vitest"
     ],
     "metrics": [
       {
-        "label": "Backend tests",
-        "value": "441"
+        "label": "Passing tests",
+        "value": "616"
+      },
+      {
+        "label": "Live gpt-4.1 answers blocked",
+        "value": "7 of 11"
       },
       {
         "label": "Safeguard eval cases",
         "value": "29 / 29 pass"
       },
       {
-        "label": "Stale-data cases abstained",
-        "value": "4 / 4"
-      },
-      {
-        "label": "Fabricated IDs rejected",
-        "value": "2 / 2"
+        "label": "Scenarios on real traces",
+        "value": "4 of 7"
       }
     ],
     "challenges": [
-      "Putting the model inside a controlled process: every evidence and document ID must be real, from this run, and in scope, and wording that presents a guess as fact is refused.",
+      "Putting the model inside a 9-stage bounded workflow: every evidence and document ID must be real, from this run and in scope, and wording that presents a guess as fact is refused. The validator blocked 7 of 11 live gpt-4.1 answers that cited nothing, cited invented IDs or proposed a shell command.",
       "Abstaining before any model call when the affected host's telemetry is stale, missing or timed out, or no peer host has fresh data to compare against.",
-      "Classifying a proposed step's risk in backend code, holding anything above read-only for a human decision, and binding that decision to the exact proposal.",
-      "Evaluating the safeguards rather than the model: 29 written cases run through the real app with a scripted model. The README is explicit that these are small synthetic counts, not an accuracy estimate."
+      "Classifying a proposed step's risk in backend code and binding human approval to a SHA-256 hash of the exact proposal, with expiry. No code path executes anything.",
+      "Replaying real, licensed GPU cluster traces (Microsoft Philly, Alibaba) with checksums and provenance, then reviewing a real run claim by claim: 8 of 10 claims supported, 2 partly."
     ],
-    "architecture": "React UI --HTTP--> FastAPI\n                      |\n                      v\n        [Workflow: fixed stages + limits]\n                      |\n                      +--> read-only typed tools --> synthetic fixtures + runbooks\n                      |\n                      v\n              Fresh evidence?\n               |no              |yes\n               v                v\n        [Abstain: no        [Model: one request]\n         model call]               |\n               |                   v\n               |        [Validate every ID, scope, wording]\n               |                   |\n               |                   v\n               |        [Policy: risk class + approval]\n               v                   v\n                 SQLite: runs, stages, evidence, decisions",
+    "architecture": "React UI --HTTP--> FastAPI (Vercel)\n                      |\n                      v\n        [Workflow: 9 fixed stages + limits]\n                      |\n                      +--> read-only typed tools --> real trace slices,\n                      |                              synthetic fixtures, runbooks\n                      v\n              Fresh evidence?\n               |no              |yes\n               v                v\n        [Abstain: no        [gpt-4.1: one request]\n         model call]               |\n               |                   v\n               |        [Validate every ID, scope, wording]\n               |                   |\n               |                   v\n               |        [Policy: risk class + hash-bound approval]\n               v                   v\n          Postgres (Neon) / SQLite: runs, stages, evidence, decisions",
     "thumb": "img/fabricops.png"
   },
   {
@@ -1621,7 +1624,7 @@
     "demo": "https://story-steer-studio-visha.vishalfulsundar2024.chatgpt.site/",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-11-17",
+    "updated": "2026-11-21",
     "status": "Live; browser-first, no build step",
     "stack": [
       "JavaScript",
@@ -1662,49 +1665,53 @@
     "slug": "storyflow",
     "title": "StoryFlow",
     "tagline": "An explainable narrative studio with evidence-backed story memory",
-    "overview": "A local-first writing studio for fiction. Branch and compare drafts through immutable revisions, approve story facts that link to their source passages, and run a bounded continuity review that cites both conflicting passages and proposes an approval-only edit. Memory and review use conservative local rules; the README claims no model calls and no measured general accuracy.",
+    "overview": "A writing studio for fiction, now live on Vercel. Branch and compare drafts through immutable revisions, approve story facts that link to their source passages, and run a bounded continuity review that cites both conflicting passages and proposes an approval-only edit. v0.8.0 adds server-side OpenAI writing: continuations and passage rewrites stream into a recoverable proposal that the writer reviews and saves, so the story is never replaced automatically. A saved library keeps up to 50 stories in the browser.",
     "categories": [
       "agentic"
     ],
     "accent": "emerald",
     "repo": "https://github.com/vishalgwu/StoryFlow",
-    "demo": null,
+    "demo": "https://storyflow-virid.vercel.app/",
     "language": "JavaScript",
     "stars": 0,
-    "updated": "2026-11-19",
-    "status": "v0.6.0 local preview; live AI integration planned",
+    "updated": "2026-12-04",
+    "status": "Live on Vercel (v0.8.0); AI writing behind a studio access code",
     "stack": [
       "JavaScript",
       "IndexedDB",
       "Node.js",
-      "Accessibility audits",
+      "Vercel Functions",
+      "OpenAI Responses API",
+      "AI SDK",
+      "Playwright",
+      "axe accessibility audits",
       "GitHub Actions"
     ],
     "metrics": [
       {
         "label": "Node regression tests",
-        "value": "64"
+        "value": "75"
       },
       {
         "label": "Browser acceptance scenarios",
-        "value": "46"
+        "value": "56"
       },
       {
         "label": "Evaluation cases",
         "value": "30"
       },
       {
-        "label": "Phases complete",
-        "value": "0 to 5"
+        "label": "Continuity precision (synthetic)",
+        "value": "100%"
       }
     ],
     "challenges": [
+      "Approval-only AI writing: model output streams into a recoverable proposal, and nothing reaches the story until the writer reviews and saves it.",
+      "Keeping the OpenAI key server-side behind a studio access code, with request caps, timeouts and a setup check that reports missing configuration without exposing secrets.",
       "Branch-local memory with narrative-time ranges, so events from a sibling branch never leak into the active story and reader knowledge stays distinct from character knowledge.",
-      "Generation ownership checks: a delayed or cancelled response can never overwrite newer writing or land in another branch.",
-      "Schema-versioned export and import that migrates v1 to v3 projects automatically.",
-      "A reviewer that abstains on unsupported syntax, dialogue, uncertainty and temporal cues instead of guessing."
+      "A continuity reviewer that abstains on unsupported syntax, dialogue and temporal cues; on its small synthetic set it scores 100% precision and 60% recall, reported as development fixtures, not general accuracy."
     ],
-    "architecture": "Paragraph edit --> immutable revision --> branch tree (fork / compare / restore)\n                                   |\n                                   v\n               [Story memory: pending / accepted / dismissed facts]\n                  source spans | narrative time | branch ancestry\n                                   |\n                                   v\n               [Bounded continuity review]\n                  cites both passages --> approval-only patch\n                                   |\n                                   v\n       IndexedDB autosave + schema-versioned export / import"
+    "architecture": "Paragraph edit --> immutable revision --> branch tree (fork / compare / restore)\n                                   |\n                                   v\n               [Story memory: pending / accepted / dismissed facts]\n                  source spans | narrative time | branch ancestry\n                                   |\n                  +----------------+----------------+\n                  v                                 v\n   [Bounded continuity review]          [AI writing: Vercel function]\n    cites both passages                  studio code -> OpenAI (streamed)\n    --> approval-only patch              --> proposal -> writer saves\n                  |                                 |\n                  v                                 v\n       IndexedDB story library + schema-v4 export / import"
   },
   {
     "slug": "kv-cache-benchmarks",
@@ -1755,5 +1762,59 @@
       "Early working-set result: prefix caching alone loses all revisits at 96 or more sessions."
     ],
     "architecture": "Token workload generator (real tokenizer, fixed manifests)\n                  |\n                  v\n   [Streaming runner] --> vLLM (Qwen2.5-1.5B fp16, Kaggle T4)\n          |                         |\n          | TTFT, decode tps        | GPU / CPU memory samplers\n          v                         v\n   JSONL request records  +  run manifest (measured | estimated | unavailable)\n                  |\n                  v\n   sweeps: context length x concurrency x cache strategy\n                  |\n                  v\n   charts + technical report (pending)"
+  },
+  {
+    "slug": "roastcast",
+    "title": "RoastCast",
+    "tagline": "A live AI comedian for gamers that roasts the moment in about a second",
+    "overview": "RoastCast listens while you play and, within about a second, roasts what just happened in a cast of character voices, mixed with reaction sounds, stings and meme clips like a live show. Microphone audio streams to live speech-to-text while a browser-side detector catches screams, crashes, silences and speech. The writer drafts three takes, keeps its funniest, and a voice per character performs it. The public demo needs no sign-up; daily budgets protect the API credit.",
+    "categories": [
+      "featured",
+      "agentic"
+    ],
+    "accent": "rose",
+    "repo": "https://github.com/vishalgwu/Nofilter",
+    "demo": "https://nofilter-5gsz.onrender.com/",
+    "language": "JavaScript",
+    "stars": 0,
+    "updated": "2026-12-05",
+    "status": "Live on Render; free tier sleeps when idle",
+    "stack": [
+      "Node.js",
+      "WebSockets",
+      "Web Audio API",
+      "AudioWorklet",
+      "Deepgram nova-3",
+      "OpenAI gpt-4.1-mini",
+      "ElevenLabs Flash v2.5",
+      "Render",
+      "Node test runner"
+    ],
+    "metrics": [
+      {
+        "label": "Median to first word",
+        "value": "1.17 s"
+      },
+      {
+        "label": "Quick roast median",
+        "value": "0.84 s"
+      },
+      {
+        "label": "Passing tests",
+        "value": "149"
+      },
+      {
+        "label": "Runtime dependencies",
+        "value": "1"
+      }
+    ],
+    "challenges": [
+      "Streaming everything: the voice request starts the moment roast text exists, and a Web Audio mixer schedules reaction, interjection, roast and sting so the first sound always plays at time zero.",
+      "Decisions made from measurements: letting the writer pick its own best take instead of a second judge call cut the median from 1.39 s to 1.02 s; other ideas were measured and rejected.",
+      "Quality enforced in code, not only in the prompt: over-length takes, copied examples, stock phrases and off-voice lines are dropped while a better take remains.",
+      "Safe to leave online: daily and per-visitor budgets with refunds on failure, fallback to free sound clips, proxy-aware rate limits and reviewed, path-safe meme clips."
+    ],
+    "architecture": "Microphone --AudioWorklet 16 kHz PCM--> WebSocket --> Node server\n                                                     |\n                                                     v\n                                            Deepgram nova-3 (live words)\n                                                     |\n                                                     v\n                         Moment detector (browser): scream | crash | silence | speech\n                                                     |\n                                                     v\n                                                Roast API\n                              +----------------------+----------------------+\n                              v                                             v\n              Your sound clips (tags / model pick)        gpt-4.1-mini: 3 takes, self-pick\n                              |                                             |\n                              |                              ElevenLabs: voice per character\n                              v                                             v\n                                   Web Audio mixer --> speakers or stream",
+    "thumb": "img/roastcast.jpg"
   }
 ]

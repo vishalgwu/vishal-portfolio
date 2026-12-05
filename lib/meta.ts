@@ -36,6 +36,7 @@ export const emojiBySlug: Record<string, string> = {
   fabricops: "🛰️",
   "story-steer-studio": "✍️",
   storyflow: "📖",
+  roastcast: "🎙️",
   "kv-cache-benchmarks": "🧊",
 };
 

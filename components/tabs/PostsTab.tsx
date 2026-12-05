@@ -23,7 +23,7 @@ interface Post {
   link: string;
 }
 
-const flagship = ["resident-os", "hr-agentic-rag-copilot", "fabricops", "story-steer-studio", "kv-cache-benchmarks", "lid", "willdocs-rag"];
+const flagship = ["resident-os", "hr-agentic-rag-copilot", "roastcast", "fabricops", "story-steer-studio", "kv-cache-benchmarks", "lid", "willdocs-rag"];
 
 function buildPosts(): Post[] {
   const posts: Post[] = [

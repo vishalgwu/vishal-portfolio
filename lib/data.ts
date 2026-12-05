@@ -39,7 +39,9 @@ export const categories: Category[] = [
 const featuredOrder = [
   "resident-os",
   "hr-agentic-rag-copilot",
+  "roastcast",
   "fabricops",
+  "storyflow",
   "story-steer-studio",
   "kv-cache-benchmarks",
   "ai-engineering-roadmap-2026",

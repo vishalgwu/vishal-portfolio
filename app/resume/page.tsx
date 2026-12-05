@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Resume | Vishal Fulsundar",
 };
 
-const flagship = ["resident-os", "hr-agentic-rag-copilot", "fabricops", "story-steer-studio", "lid", "willdocs-rag"];
+const flagship = ["resident-os", "hr-agentic-rag-copilot", "roastcast", "fabricops", "story-steer-studio", "lid", "willdocs-rag"];
 
 function H({ children }: { children: string }) {
   return <h2 className="mb-1.5 mt-5 border-b border-slate-300 pb-0.5 text-xs font-bold uppercase tracking-widest text-slate-600">{children}</h2>;
