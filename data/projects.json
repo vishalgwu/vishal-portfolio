@@ -178,10 +178,9 @@
   {
     "slug": "lid",
     "title": "Latent Instability Diagnostics (LID)",
-    "tagline": "Detect LLM hallucinations one token before they are emitted",
-    "overview": "Every mainstream hallucination detector is post-hoc. LID measures how sensitive a model's hidden-state manifold is to controlled Gaussian perturbation, flagging a tipping point 1 to 2 tokens ahead of the first hallucinated token. Eight baselines are reproduced behind a unified API for a fair comparison.",
+    "tagline": "Can LLM hallucinations be detected a token before they appear?",
+    "overview": "Research on how sensitive a model's hidden states are to controlled Gaussian perturbation, and whether that signals a hallucination before it is emitted. Metric code, baseline detectors and unit tests are in place; the first baseline run was invalidated by coarse annotation, so no performance result is reported yet.",
     "categories": [
-      "featured",
       "deeplearning"
     ],
     "accent": "rose",
@@ -190,39 +189,36 @@
     "language": "Python",
     "stars": 0,
     "updated": "2026-08-15",
-    "status": "Independent research",
+    "status": "Research in progress",
     "stack": [
       "PyTorch",
       "Transformers",
-      "Hydra",
       "pytest",
       "GitHub Actions",
-      "TruthfulQA",
-      "8-bit quantization"
+      "TruthfulQA"
     ],
     "metrics": [
       {
-        "label": "AUROC (TruthfulQA)",
-        "value": "0.71"
+        "label": "Stage",
+        "value": "Baselines"
       },
       {
-        "label": "Inference overhead",
-        "value": "15-20%"
+        "label": "First run model",
+        "value": "Llama-3-8B"
       },
       {
-        "label": "Prompts evaluated",
-        "value": "817"
+        "label": "Pilot prompts",
+        "value": "100"
       },
       {
-        "label": "Baselines reproduced",
-        "value": "8"
+        "label": "Result",
+        "value": "Not yet reported"
       }
     ],
     "challenges": [
-      "Formalising instability as I(l,t) magnitude divergence plus q(l,t) directional alignment, combined into a composite score Z.",
-      "Keeping cost to 15-20% on one consumer GPU by re-projecting perturbed states through a stateless lm_head with 8-bit per-token tracing.",
-      "Reproducing DoLa, Semantic Entropy, LSD, SSP, INSIDE, SEP and ITI under one harness.",
-      "Making every figure regenerable by one command behind a 1,250-line pytest suite."
+      "Formalising instability as magnitude divergence plus directional alignment.",
+      "Putting several published detectors behind one interface for a fair comparison.",
+      "Replacing coarse automatic token annotation with human annotation."
     ],
     "architecture": "prompt -> LLM decode step t\n            |\n            v\n   hidden state h_l(t)\n      |            \\\n      |   + Gaussian noise (sigma = alpha * RMS(h))\n      v            v\n   h_clean       h_pert\n        \\          /\n   I = ||dh|| / ||h||    q = cos(h_clean, h_pert)\n               |\n               v\n      Z = w*I + (1-w)*(1-q)\n               |\n   peak > mean(Z) + 1.5*std(Z)  -->  flag BEFORE token t+1"
   },
@@ -397,10 +393,9 @@
   {
     "slug": "image-caption-generator",
     "title": "Fashion Image Caption Generator",
-    "tagline": "48M-parameter captioner that beats larger zero-shot VLMs on garment attributes",
-    "overview": "A CNN-Transformer encoder-decoder trained from scratch on 45K Myntra fashion images, compared against Qwen2-VL and BLIP-2. A Streamlit dashboard offers caption generation, token-level importance and side-by-side model comparison.",
+    "tagline": "A CNN-Transformer fashion captioner with a Qwen2-VL comparison",
+    "overview": "A course team project: data pipeline, a baseline and a metadata-aware CNN-Transformer captioner for fashion product images, and a Streamlit app with explainability views and a Qwen2-VL comparison.",
     "categories": [
-      "featured",
       "deeplearning"
     ],
     "accent": "violet",
@@ -409,47 +404,44 @@
     "language": "Python",
     "stars": 1,
     "updated": "2026-08-15",
-    "status": "Complete",
+    "status": "Course team project",
     "stack": [
       "PyTorch",
       "Qwen2-VL",
-      "BLIP-2",
-      "vLLM",
       "Streamlit",
       "Parquet",
-      "Cross-attention rollout"
+      "NLTK BLEU"
     ],
     "metrics": [
       {
-        "label": "CIDEr",
-        "value": "0.82 (vs 0.44 Qwen2-VL-2B)"
+        "label": "Models",
+        "value": "Baseline + metadata"
       },
       {
-        "label": "Attribute F1",
-        "value": "71%"
+        "label": "Comparison",
+        "value": "Qwen2-VL-2B"
       },
       {
-        "label": "p95 latency",
-        "value": "1,240 -> 730 ms (-41%)"
+        "label": "Interface",
+        "value": "Streamlit"
       },
       {
-        "label": "Throughput",
-        "value": "11 img/s on one A100"
+        "label": "Domain",
+        "value": "Fashion catalogue"
       }
     ],
     "challenges": [
-      "Outperforming zero-shot Qwen2-VL-2B and BLIP-2 on catalogue-style attributes with 18x fewer parameters.",
-      "Migrating inference from a per-image generate loop to vLLM with continuous batching and prefix caching.",
-      "Validating grounding with decoder cross-attention rollout: 63% region agreement on 80 hand-annotated images.",
-      "Building an error taxonomy from 120 human preference judgments across 3 reviewers."
+      "Combining image features with product metadata.",
+      "Handling the many unknown tokens that still appear in predictions.",
+      "Showing which words and regions drive a caption."
     ],
-    "architecture": "Myntra images + metadata\n   |\n   v\n[CNN encoder] --> [Transformer decoder] --> caption\n   |                                           |\n   |                      cross-attention rollout\n   v                                           v\n[Qwen2-VL / BLIP-2 baselines]        word-importance maps\n          \\                                   /\n           +------> Streamlit dashboard <----+"
+    "architecture": "image + product metadata\n   |\n   v\nCNN encoder -> Transformer decoder -> caption\n   |\n   v\nStreamlit: explainability and Qwen2-VL comparison"
   },
   {
     "slug": "willdocs-rag",
     "title": "WillDocs RAG",
-    "tagline": "Streaming chat over your PDFs with hybrid search and reranking",
-    "overview": "A full-stack local RAG system built from scratch with LlamaIndex, Qdrant, FastAPI, Streamlit and Docker. Dense-only search was replaced with BM25-dense fusion via RRF, then reranked with a MiniLM cross-encoder. An embedding-keyed semantic cache trims cost per query.",
+    "tagline": "Chat with your PDFs, running locally",
+    "overview": "A local retrieval-augmented system built with LlamaIndex, Qdrant, FastAPI, Streamlit and Docker. Upload PDFs, index them in a vector database and ask questions in the browser.",
     "categories": [
       "agentic",
       "microservices"
@@ -465,37 +457,32 @@
       "LlamaIndex",
       "Qdrant",
       "FastAPI",
-      "SSE",
       "Streamlit",
-      "Docker",
-      "BM25",
-      "RRF",
-      "MiniLM cross-encoder"
+      "Docker"
     ],
     "metrics": [
       {
-        "label": "recall@5",
-        "value": "71% -> 84%"
+        "label": "Vector database",
+        "value": "Qdrant"
       },
       {
-        "label": "p95 retrieval",
-        "value": "240 ms"
+        "label": "Framework",
+        "value": "LlamaIndex"
       },
       {
-        "label": "p95 time-to-first-token",
-        "value": "1.4 s"
+        "label": "Backend",
+        "value": "FastAPI"
       },
       {
-        "label": "Cost per query",
-        "value": "-31% via semantic cache"
+        "label": "Interface",
+        "value": "Streamlit"
       }
     ],
     "challenges": [
-      "Serving 3,400 chunks from 120 mixed-format documents under 5 concurrent users on a shared CPU.",
-      "Hybrid BM25-dense retrieval fused with RRF, reranking top 12 down to 4.",
-      "Streaming answers over async FastAPI and server-sent events."
+      "Turning uploaded PDFs into searchable chunks.",
+      "Keeping ingestion, retrieval and interface as separate modules."
     ],
-    "architecture": "PDFs -> parse -> chunk -> embed -> Qdrant\n\nquery\n   |\n   +--> BM25 ----+\n   |             +--RRF--> top 12 --> cross-encoder --> top 4\n   +--> dense ---+                                      |\n   |                                                    v\n   +--> semantic cache (hit: skip LLM)         LLM --SSE--> Streamlit"
+    "architecture": "PDF upload\n   |\n   v\nchunk + embed -> Qdrant\n   |\n   v\nquestion -> retrieve -> LLM answer"
   },
   {
     "slug": "hgem-research",
@@ -741,8 +728,8 @@
   {
     "slug": "travel-planner",
     "title": "AI Budget-Aware Travel Planner",
-    "tagline": "Async 5-agent graph from natural-language trip to itinerary",
-    "overview": "Parses requests like 'fly from Tokyo to Paris with my daughter', then fans out parallel API calls for flights and hotels and uses LLMs for packing lists and budget breakdowns inside a Streamlit app.",
+    "tagline": "From a natural-language trip request to flights, hotels and a budget",
+    "overview": "Parses requests like 'fly from Tokyo to Paris with my daughter', searches flights and hotels, and uses LLMs for packing lists and budget breakdowns inside a Streamlit app.",
     "categories": [
       "agentic"
     ],
@@ -755,37 +742,34 @@
     "status": "Complete",
     "stack": [
       "Streamlit",
-      "Gemini 2.5 Pro",
+      "LangGraph",
       "OpenAI",
-      "Mistral",
-      "LLaMA",
       "RapidAPI",
-      "SerpAPI",
-      "asyncio"
+      "Python"
     ],
     "metrics": [
-      {
-        "label": "End-to-end latency",
-        "value": "1.8 s"
-      },
-      {
-        "label": "Agents",
-        "value": "5, async"
-      },
       {
         "label": "Budget tiers",
         "value": "Basic / Advance / Business"
       },
       {
-        "label": "Stars",
-        "value": "2"
+        "label": "Orchestration",
+        "value": "LangGraph"
+      },
+      {
+        "label": "Interface",
+        "value": "Streamlit"
+      },
+      {
+        "label": "Output",
+        "value": "Itinerary and packing list"
       }
     ],
     "challenges": [
       "Extracting origin, dates, party type and budget from free text.",
-      "Parallel API calls with retry logic and structured markdown synthesis."
+      "Recovering from API rate limits and misspelled city names."
     ],
-    "architecture": "prompt\n   |\n   v\n[Parser agent] --> structured trip spec\n   |\n   +--> [Flights: RapidAPI]\n   +--> [Hotels: SerpAPI]     (parallel, with retries)\n   +--> [Packing + budget: LLM]\n   |\n   v\n[Synthesiser] --> markdown plan in Streamlit"
+    "architecture": "trip request\n   |\n   v\nLLM parses origin, dates, party, budget\n   |\n   v\nflight and hotel APIs\n   |\n   v\nitinerary, packing list, budget"
   },
   {
     "slug": "nba-gpt-assistant",
@@ -887,7 +871,7 @@
   {
     "slug": "dc-crime-analysis",
     "title": "Washington DC Crime Hotspots",
-    "tagline": "Spatial analysis of 3,475 firearm-involved incidents",
+    "tagline": "Spatial analysis of firearm-involved incidents in 2023",
     "overview": "Segments firearm-involved incidents across ward, shift and offense type after point-in-polygon assignment, uncovering a shift-specific reversal in DC's gun-offence geography.",
     "categories": [
       "bigdata"
@@ -909,20 +893,20 @@
     ],
     "metrics": [
       {
-        "label": "Incidents segmented",
-        "value": "3,475"
+        "label": "Firearm incidents",
+        "value": "3,489"
       },
       {
         "label": "Wards 7-8 share",
-        "value": "1,536 (44%)"
+        "value": "1,544 (44%)"
       },
       {
         "label": "Ward spread",
-        "value": "21:1 high to low"
+        "value": "about 21:1"
       },
       {
         "label": "Ward 1 midnight robbery",
-        "value": "4th -> 1st"
+        "value": "221, highest"
       }
     ],
     "challenges": [
@@ -932,10 +916,10 @@
     "architecture": "DC Open Data incidents\n   |\n   v\n[clean + filter firearm-involved]\n   |\n   v\n[point-in-polygon: ward + cluster shapefiles]\n   |\n   v\n[segment: ward x shift x offense] --> heatmaps + findings"
   },
   {
-    "slug": "nfl-big-data-bowl",
-    "title": "NFL Big Data Bowl 2025",
-    "tagline": "Pre-snap tendencies versus post-snap outcomes from tracking data",
-    "overview": "Exploratory and confirmatory analysis of NFL Next Gen Stats tracking data for a Kaggle competition, covering top-player evaluation, home and away win rates and advanced visualisation.",
+    "slug": "nba-eda",
+    "title": "NBA Exploratory Data Analysis",
+    "tagline": "Cleaning and exploring a multi-table NBA database",
+    "overview": "Cleans and explores players, draft combine measurements, games, officials and teams from a public basketball database.",
     "categories": [
       "bigdata"
     ],
@@ -945,37 +929,37 @@
     "language": "Python",
     "stars": 0,
     "updated": "2025-01-19",
-    "status": "Competition entry",
+    "status": "Complete",
     "stack": [
       "Python",
       "Pandas",
+      "NumPy",
       "Matplotlib",
-      "Seaborn",
-      "Kaggle"
+      "Seaborn"
     ],
     "metrics": [
       {
-        "label": "Competition",
-        "value": "Kaggle Big Data Bowl"
+        "label": "Language",
+        "value": "Python"
       },
       {
         "label": "Data",
-        "value": "Next Gen Stats tracking"
+        "value": "Kaggle basketball database"
       },
       {
-        "label": "Approach",
-        "value": "EDA then confirmatory"
+        "label": "Domain",
+        "value": "Sports analytics"
       },
       {
-        "label": "Focus",
-        "value": "pre-snap vs post-snap"
+        "label": "Format",
+        "value": "Cell-based script"
       }
     ],
     "challenges": [
-      "Linking pre-snap player alignment to post-snap outcomes at tracking-data scale.",
-      "Communicating findings visually for coaches and team management."
+      "Reconciling many related tables.",
+      "Converting and cleaning player measurements."
     ],
-    "architecture": "NFL tracking data\n   |\n   v\n[EDA: players, teams, win rates]\n   |\n   v\n[pre-snap features] --> [post-snap outcomes]\n   |\n   v\nvisual report"
+    "architecture": "CSV tables\n   |\n   v\ncleaning (types, heights, missing values)\n   |\n   v\nexploratory analysis and charts"
   },
   {
     "slug": "loan-performance",

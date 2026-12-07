@@ -12,7 +12,8 @@ const description =
 export const metadata: Metadata = {
   title: "Vishal Fulsundar | Forward Deployed Engineer",
   description,
-  openGraph: { title: "Vishal Fulsundar | Forward Deployed Engineer", description, type: "website" },
+  metadataBase: new URL("https://vishalgwu.github.io"),
+  openGraph: { title: "Vishal Fulsundar | Forward Deployed Engineer", description, type: "website", url: "/vishal-portfolio/" },
 };
 
 export const viewport: Viewport = {

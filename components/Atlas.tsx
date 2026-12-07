@@ -234,7 +234,7 @@ export default function Atlas() {
                   {c.stars.map((s) => {
                     const on = matches(s);
                     const hot = hover === s.id;
-                    const named = inside || hot;
+                    const named = inside || hot || (!focus && s.mag === 3 && Boolean(s.project));
                     const left = s.label.anchor === "end";
                     return (
                       <g
@@ -267,7 +267,7 @@ export default function Atlas() {
                           <text
                             x={s.label.dx * k}
                             y={s.label.dy * k}
-                            fontSize={17 * k}
+                            fontSize={(inside || hot ? 17 : 14) * k}
                             textAnchor={s.label.anchor}
                             className="pointer-events-none fill-ink stroke-bg font-serif"
                             strokeWidth={4 * k}
