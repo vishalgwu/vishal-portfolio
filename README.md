@@ -1,20 +1,16 @@
-# vishal[in] studio: LinkedIn x YouTube portfolio
+# Vishal Fulsundar: portfolio as a star chart
 
-A portfolio that looks like a YouTube channel and reads like a LinkedIn profile, in LinkedIn blue with a Gen-Z sticker layer on top. Built with Next.js 14 (App Router), Tailwind CSS, Framer Motion and Lucide icons.
+A dark, single-accent portfolio laid out like a star atlas. Every project and role is a star, grouped into constellations. Built with Next.js 14 (App Router), Tailwind CSS and Framer Motion.
 
 **Live:** https://vishalgwu.github.io/vishal-portfolio/
 
 ## What's inside
 
-- **Channel header (LinkedIn profile):** banner with draggable stickers, ringed avatar, headline, Connect / Message / Follow.
-- **YouTube chrome:** top bar with search, collapsible sidebar, mobile bottom nav, channel tabs (Home, Projects, Shorts, Playlists, Posts, About), light and dark theme.
-- **Projects are videos:** thumbnails with a stat badge, hover previews that cycle the project's metrics, topic chips, sorting.
-- **Watch page:** an auto-playing walkthrough with a chaptered scrubber (Overview, Metrics, Architecture, Challenges, Tech stack), keyboard controls, challenges as pinned comments and an Up next rail.
-- **Shorts:** vertical cards, one key number each.
-- **Playlists:** the five themed categories as stacked playlists.
-- **Posts:** a LinkedIn-style feed of experience, research and project drops with Like / Comment / Repost / Send.
-- **Recruiter 60-Second Snapshot:** drawer with competencies, metrics, architecture mastery, background and contact.
-- Printable `/resume`.
+- **Star chart:** choose a constellation to zoom in, then a star to open its overview, metrics, engineering decisions, architecture and stack.
+- **Key to the stars:** filter by live demo, code, still being built, or employment.
+- **List view:** the same content as a plain list, and the default on phones.
+- **Keyboard:** `1`-`5` enter a constellation, `l` switches view, `?` shows shortcuts, `Esc` goes back.
+- About, experience, selected work, approach, capabilities, contact and a printable `/resume`.
 
 ## Featured project: Tento Resident OS
 
@@ -43,7 +39,8 @@ The site is a static export. When served from a sub-path (GitHub Pages), set `NE
 
 ```
 app/               layout, home page, /resume
-components/        Header, Sidebar, ChannelHeader, VideoCard, Thumb, Watch, RecruiterMode, tabs/
+components/        Atlas (chart and list), StarPanel, Section, Work, Experience, Nav
 data/projects.json audited project dataset
-lib/               types, data helpers, profile, cn()
+lib/sky.ts         constellations, star positions and label placement
+lib/data.ts        profile and project helpers
 ```

@@ -1,6 +1,5 @@
-import Archive from "@/components/Archive";
+import Atlas from "@/components/Atlas";
 import Experience from "@/components/Experience";
-import HeroCanvas from "@/components/HeroCanvas";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
@@ -56,68 +55,47 @@ export default function Home() {
   return (
     <>
       <Nav />
-      <main id="top">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0">
-            <HeroCanvas />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_30%,rgba(125,196,255,0.10),transparent_70%)]" />
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
+      <main id="top" className="mx-auto max-w-page px-3 pt-20 sm:px-6">
+        {/* Title plate and star chart */}
+        <div className="plate">
+          <header className="border-b border-line/15 px-6 py-10 text-center sm:py-14">
+            <h1 className="font-serif text-5xl italic leading-none sm:text-7xl">{profile.name}</h1>
+            <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.26em] text-ink2">{profile.currentRole}</p>
+          </header>
+
+          <div className="grid gap-8 border-b border-line/15 px-6 py-8 sm:px-10 lg:grid-cols-[1.6fr_1fr]">
+            <p className="font-serif text-[21px] leading-[1.55] text-ink2">
+              I&apos;m a{" "}
+              <a href="#experience" className="atlas-link">
+                Forward Deployed Engineer at Snowflake
+              </a>
+              . I turn messy enterprise workflows into AI systems people can trust, like{" "}
+              <a href="#approach" className="atlas-link">
+                Coupa-to-ERP accrual automation
+              </a>{" "}
+              with a human approval step. This site maps that work as a star chart: the day job, {projects.length} projects
+              and {liveCount} live demos, including{" "}
+              <a href="https://tento-resident-os.vercel.app/" target="_blank" rel="noreferrer" className="atlas-link">
+                Tento Resident OS
+              </a>{" "}
+              and{" "}
+              <a href="https://fabric-ops-ai-infrastructure-missio.vercel.app/" target="_blank" rel="noreferrer" className="atlas-link">
+                FabricOps
+              </a>
+              .
+            </p>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-center border-l border-accent/40 pl-6">
+              {heroStats.map((s) => (
+                <div key={s.label}>
+                  <dd className="font-serif text-3xl">{s.value}</dd>
+                  <dt className="mt-1 text-[12px] leading-snug text-mute">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="relative mx-auto flex min-h-[92vh] max-w-page flex-col justify-center px-6 pb-16 pt-32">
-            <Reveal>
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[12.5px] text-ink2 backdrop-blur">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                </span>
-                {profile.currentRole}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <h1 className="mt-8 max-w-4xl font-serif text-[44px] leading-[1.02] tracking-tight text-ink sm:text-6xl md:text-[84px]">
-                I turn messy enterprise workflows into AI systems <em className="text-accent">people can trust.</em>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <p className="mt-8 max-w-2xl text-[16.5px] leading-relaxed text-ink2">
-                I sit with finance and operations teams, learn how the work really happens, then ship FastAPI and LangGraph
-                services with grounded retrieval, deterministic guardrails and a human approval step where it counts.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.24}>
-              <div className="mt-10 flex flex-wrap items-center gap-3">
-                <a href="#work" className="rounded-md bg-ink px-5 py-2.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-90">
-                  See selected work
-                </a>
-                <a
-                  href={asset("resume/")}
-                  className="rounded-md border border-white/15 px-5 py-2.5 text-[14px] text-ink transition-colors hover:border-white/30 hover:bg-white/[0.04]"
-                >
-                  Read résumé
-                </a>
-                <a href={`mailto:${profile.email}`} className="link-underline ml-2 text-[14px] text-ink2 hover:text-ink">
-                  {profile.email}
-                </a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.32}>
-              <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-4">
-                {heroStats.map((s) => (
-                  <div key={s.label} className="bg-bg/85 px-5 py-5 backdrop-blur">
-                    <dd className="text-2xl font-medium tracking-tight text-ink md:text-[28px]">{s.value}</dd>
-                    <dt className="mt-1.5 text-[12.5px] leading-snug text-mute">{s.label}</dt>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
-        </section>
+          <Atlas />
+        </div>
 
         {/* About */}
         <Section
@@ -166,14 +144,14 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <ol className="relative border-l border-white/[0.08]">
+              <ol className="relative border-l border-line/[0.08]">
                 {path.map((p, i) => (
                   <li key={p.year} className="relative pb-9 pl-8 last:pb-0">
                     <span
                       className={
                         i === path.length - 1
                           ? "absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full bg-accent shadow-[0_0_0_4px_rgba(125,196,255,0.15)]"
-                          : "absolute -left-[4px] top-1.5 h-[7px] w-[7px] rounded-full border border-white/30 bg-bg"
+                          : "absolute -left-[4px] top-1.5 h-[7px] w-[7px] rounded-full border border-line/30 bg-bg"
                       }
                     />
                     <p className="font-mono text-[12px] text-mute">{p.year}</p>
@@ -222,7 +200,7 @@ export default function Home() {
           title="A forward-deployed engagement, end to end."
           lede="The same five steps took the Coupa-to-ERP accrual automation from first workshop to pilot."
         >
-          <ol className="grid gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-px overflow-hidden rounded-xl border border-line/[0.07] bg-line/[0.07] md:grid-cols-2 lg:grid-cols-5">
             {approach.map((a, i) => (
               <li key={a.step} className="bg-bg p-6 transition-colors hover:bg-surface">
                 <Reveal delay={i * 0.06}>
@@ -242,7 +220,7 @@ export default function Home() {
           <div className="grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {profile.skills.map((g, i) => (
               <Reveal key={g.group} delay={(i % 3) * 0.05}>
-                <h3 className="border-b border-white/[0.08] pb-3 text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
+                <h3 className="border-b border-line/[0.08] pb-3 text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                   {g.group}
                 </h3>
                 <p className="mt-4 text-[14px] leading-[1.9] text-ink2">{g.items.join(", ")}</p>
@@ -291,62 +269,37 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* Projects archive */}
-        <Section
-          id="projects"
-          index="06"
-          label="Archive"
-          title="Everything else I've built."
-          lede="Research, data analysis, teaching material and smaller services. Each links to its source or a live demo."
-        >
-          <Archive />
-        </Section>
-
         {/* Contact */}
-        <section id="contact" className="relative overflow-hidden border-t border-white/[0.06]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(125,196,255,0.10),transparent_70%)]" />
-          <div className="relative mx-auto max-w-page px-6 py-28 md:py-40">
-            <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
-                <span className="text-accent">07</span> / Contact
-              </p>
-              <h2 className="mt-6 max-w-4xl font-serif text-[40px] leading-[1.05] tracking-tight text-ink md:text-[72px]">
-                Have a workflow that should be automated, <em className="text-ink2">but can&apos;t afford to be wrong?</em>
-              </h2>
-              <div className="mt-12 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="rounded-md bg-ink px-5 py-3 text-[14px] font-medium text-bg transition-opacity hover:opacity-90"
-                >
-                  Email me
-                </a>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md border border-white/15 px-5 py-3 text-[14px] text-ink transition-colors hover:border-white/30 hover:bg-white/[0.04]"
-                >
-                  LinkedIn ↗
-                </a>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md border border-white/15 px-5 py-3 text-[14px] text-ink transition-colors hover:border-white/30 hover:bg-white/[0.04]"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </Reveal>
+        <Section
+          id="contact"
+          index="06"
+          label="Contact"
+          title={
+            <>
+              Have a workflow that should be automated, <em className="text-ink2">but can&apos;t afford to be wrong?</em>
+            </>
+          }
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a href={`mailto:${profile.email}`} className="pill pill-solid">
+              Email me
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="pill">
+              LinkedIn ↗
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="pill">
+              GitHub ↗
+            </a>
+            <a href={asset("resume/")} className="pill">
+              Résumé →
+            </a>
           </div>
-        </section>
+          <p className="mt-6 text-center font-mono text-[12px] text-mute">{profile.email}</p>
+        </Section>
       </main>
 
-      <footer className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-page flex-col justify-between gap-3 px-6 py-8 text-[12.5px] text-mute sm:flex-row">
-          <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p>{profile.location} · Built with Next.js, deployed on GitHub Pages</p>
-        </div>
+      <footer className="px-6 py-10 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
+        © {new Date().getFullYear()} {profile.name} · {profile.location}
       </footer>
     </>
   );
