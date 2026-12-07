@@ -49,6 +49,9 @@ const featuredOrder = [
   "mlops-interview-prep",
   "maryland-ui-pulse",
   "guardmem",
+  "lid",
+  "image-caption-generator",
+  "willdocs-rag",
   "job-globe",
 ];
 
@@ -211,6 +214,7 @@ export const profile = {
     { label: "Reviewer prep time saved", value: "−55%" },
     { label: "Lead-scoring precision", value: "61 → 68%" },
     { label: "HR agent decisions correct", value: "21 / 21" },
+    { label: "Hallucination AUROC (LID)", value: "0.71" },
     { label: "Portfolio projects", value: String(projects.length) },
   ],
 };

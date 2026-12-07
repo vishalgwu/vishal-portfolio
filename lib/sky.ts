@@ -36,7 +36,7 @@ export interface Constellation {
 }
 
 const GREEK = "αβγδεζηθικλμνξοπρστυφχψω".split("");
-const flagship = new Set(["resident-os", "hr-agentic-rag-copilot", "fabricops", "roastcast", "guardmem", "storyflow"]);
+const flagship = new Set(["resident-os", "hr-agentic-rag-copilot", "fabricops", "roastcast", "guardmem", "storyflow", "lid"]);
 const unfinished = /progress|active build|not started|ongoing/i;
 
 type Group = { id: string; name: string; sub: string; cx: number; cy: number; rx: number; ry: number };
